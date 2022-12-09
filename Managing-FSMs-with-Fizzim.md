@@ -1,0 +1,1 @@
+Fizzim is an open source tool we used to implement the finite state machines for the Bank, Chip, and Data Sync Engine state machines. Fizzim offers a graphical interface to design the state machines and can generate readable and usable RTL code in Verilog, System Verilog and VHDL. Visit [the Fizzim webpage](https://fizzim.com/) to get started.
