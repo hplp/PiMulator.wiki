@@ -13,3 +13,13 @@ The `git submodule update --init --recursive` is _optional_ and will clone legac
 
 # Simulate the Memory+PiM model
 Create a Vivado or ModelSim project (or use Verilator), add the SystemVerilog files to it and run the provided testbenches.
+
+## Simulation using Vivado
+Open Vivado and create a project with default settings. Next, add **design sources** - these are the Verilog and SystemVerilog files that do not start with the prefix _testbench_. Next, add **simulation sources** - the testbench and waveform files. To simulate, select the desired testbench, and **Set as Top**, then **Run Simulation**. The provided waveform format files are provided for convenience but are entirely optional. Select the desired board or target device and define additional constraints to run an _out-of-context_ synthesis and implementation to obtain utilization and timing results.
+
+## Simulation using ModelSim
+Simulating using ModelSim (or other RTL simulation tool) will consist of similar steps as in Vivado.
+
+## Simulation using Verilator
+This is a start:
+`verilator -Wall -cc -CFLAGS "-g" --trace -Wno-CASEINCOMPLETE -Wno-UNUSED -Wno-UNDRIVEN -Wno-PINCONNECTEMPTY -Wno-PINMISSING -Wno-EOFNEWLINE -Wno-TIMESCALEMOD WrappedDIMM.sv --exe sim_top.cpp`
